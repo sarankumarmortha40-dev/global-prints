@@ -1,0 +1,168 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ----------------------------------------------------------------------------
+ * GLOBAL PRINTS — luxury design system
+ * Palette: gold (#C9973E), cream, executive black, soft borders
+ * Type: Playfair Display (headings) + Inter (body). Loaded via <link> in
+ * src/routes/__root.tsx.
+ * -------------------------------------------------------------------------- */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ink: var(--ink);
+  --color-cream: var(--cream);
+
+  --shadow-luxe: 0 30px 80px -30px oklch(0.16 0 0 / 0.35);
+  --shadow-card: 0 6px 24px -12px oklch(0.16 0 0 / 0.18);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Neutrals */
+  --background: oklch(0.985 0.003 90);      /* #FAFAFA warm */
+  --foreground: oklch(0.22 0.005 60);        /* #222 */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.005 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.005 60);
+
+  /* Gold — brand */
+  --gold: oklch(0.72 0.128 76);              /* #C9973E */
+  --gold-soft: oklch(0.83 0.11 84);          /* #E8C16F */
+  --ink: oklch(0.16 0.005 60);               /* #111 */
+  --cream: oklch(0.96 0.012 85);
+
+  --primary: var(--gold);
+  --primary-foreground: oklch(0.16 0.005 60);
+
+  --secondary: oklch(0.16 0.005 60);
+  --secondary-foreground: oklch(0.98 0.003 90);
+
+  --muted: oklch(0.96 0.005 90);
+  --muted-foreground: oklch(0.5 0.005 60);   /* #666 */
+
+  --accent: oklch(0.96 0.02 85);
+  --accent-foreground: oklch(0.22 0.005 60);
+
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.985 0 0);
+
+  --border: oklch(0.93 0.005 90);            /* #ECECEC */
+  --input: oklch(0.93 0.005 90);
+  --ring: oklch(0.72 0.128 76);
+
+  --sidebar: oklch(0.985 0.003 90);
+  --sidebar-foreground: oklch(0.22 0.005 60);
+  --sidebar-primary: var(--gold);
+  --sidebar-primary-foreground: oklch(0.16 0.005 60);
+  --sidebar-accent: oklch(0.96 0.02 85);
+  --sidebar-accent-foreground: oklch(0.22 0.005 60);
+  --sidebar-border: oklch(0.93 0.005 90);
+  --sidebar-ring: oklch(0.72 0.128 76);
+}
+
+.dark {
+  --background: oklch(0.14 0.005 60);
+  --foreground: oklch(0.96 0.005 90);
+  --card: oklch(0.18 0.005 60);
+  --card-foreground: oklch(0.96 0.005 90);
+  --popover: oklch(0.18 0.005 60);
+  --popover-foreground: oklch(0.96 0.005 90);
+  --primary: var(--gold);
+  --primary-foreground: oklch(0.14 0.005 60);
+  --secondary: oklch(0.22 0.005 60);
+  --secondary-foreground: oklch(0.96 0.005 90);
+  --muted: oklch(0.22 0.005 60);
+  --muted-foreground: oklch(0.7 0.01 80);
+  --accent: oklch(0.24 0.005 60);
+  --accent-foreground: oklch(0.96 0.005 90);
+  --destructive: oklch(0.62 0.2 27);
+  --destructive-foreground: oklch(0.96 0.005 90);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.72 0.128 76);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility gold-text {
+  background: linear-gradient(135deg, oklch(0.83 0.11 84), oklch(0.7 0.135 74), oklch(0.83 0.11 84));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility hairline {
+  height: 1px;
+  width: 3rem;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+@utility surface-luxe {
+  background:
+    radial-gradient(1200px 400px at 50% -10%, oklch(0.96 0.02 85 / 0.6), transparent 60%),
+    var(--color-background);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@utility shimmer-gold {
+  background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-gold-soft) 50%, var(--color-gold) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
